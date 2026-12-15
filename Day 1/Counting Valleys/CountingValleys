@@ -1,0 +1,36 @@
+
+import java.util.Scanner;
+
+public class CountingValleys {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Get number of steps
+        int n = sc.nextInt();
+
+        // Get the path
+        String s = sc.next();
+
+        int level = 0;
+        int valleys = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            if (s.charAt(i) == 'U') {
+                level++;
+            } else {
+                level--;
+            }
+
+            // Check whether a valley is completed
+            if (level == 0 && s.charAt(i) == 'U') {
+                valleys++;
+            }
+        }
+
+        System.out.println(valleys);
+
+        sc.close();
+    }
+}
